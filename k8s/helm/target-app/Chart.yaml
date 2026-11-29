@@ -1,0 +1,6 @@
+apiVersion: v2
+name: target-app
+description: CPU-bound workload for KAPS kernel-aware predictive autoscaling experiments
+type: application
+version: 0.2.0
+appVersion: "1.0"

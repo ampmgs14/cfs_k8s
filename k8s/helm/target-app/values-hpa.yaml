@@ -1,0 +1,3 @@
+mode: hpa
+hpa:
+  enabled: true

@@ -1,0 +1,33 @@
+mode: kaps
+replicaCount: 1
+
+image:
+  repository: kscale/target-app
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+app:
+  workIters: 20000
+  threads: 8
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 128Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 8080
+  nodePort: 30080
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 10
+  targetCPU: 80
+  scaleUpStabilization: 0
+  scaleDownStabilization: 60
